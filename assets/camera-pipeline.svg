@@ -1,119 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 304" width="1120" height="304">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #1B1F27; }
+    .title { font-size: 18px; font-weight: 700; letter-spacing: -0.2px; }
+    .subtitle { font-size: 12.5px; fill: #566070; }
+    .zone-lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.45px; text-transform: uppercase; }
+    .card-title { font-size: 12.8px; font-weight: 700; }
+    .card-body { font-size: 11px; fill: #566070; }
+    .card-mono { font-size: 10.5px; font-family: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Consolas, monospace; fill: #1B1F27; font-weight: 500; }
+    .pill { font-size: 10.8px; font-weight: 700; letter-spacing: 0.3px; }
+    .pill-sm { font-size: 10.5px; font-weight: 600; }
+    .tag { font-size: 9.8px; font-weight: 700; letter-spacing: 0.25px; }
+    .edge-lbl { font-size: 10.2px; font-weight: 600; }
+    .footer { font-size: 11.2px; font-weight: 600; }
+  </style>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#111827"/>
-      <stop offset="1" stop-color="#0b1220"/>
-    </linearGradient>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/>
-    </marker>
-    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
-    </marker>
-    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#60a5fa"/>
-    </marker>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.45"/>
+    <filter id="lift" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.4" flood-color="#1B2430" flood-opacity="0.10"/>
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1B2430" flood-opacity="0.08"/>
     </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1A5FC4"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1B7A3A"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#9A5600"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#BF3620"/></marker><marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#6240C4"/></marker><marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0E7168"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#525C6B"/></marker>
   </defs>
-
-  <rect width="1280" height="720" fill="url(#bg)"/>
-
-  <!-- title -->
-  <text x="640" y="50" fill="#f9fafb" font-size="30" font-weight="bold" text-anchor="middle">CivicSense Pi Stream - Camera Chain</text>
-  <text x="640" y="80" fill="#9ca3af" font-size="17" text-anchor="middle">IMX335 -> CSI-2 -> libcamera -> rpicam-vid -> MJPEG on stdout, all on the Pi</text>
-
-  <!-- ============ ROW 1 : hardware -> OS -> encode ============ -->
-
-  <!-- IMX335 sensor -->
-  <g filter="url(#glow)">
-    <rect x="40" y="130" width="270" height="150" rx="14" fill="#1a1609" stroke="#f59e0b" stroke-width="2.5"/>
-  </g>
-  <text x="175" y="160" fill="#f59e0b" font-size="17" font-weight="bold" text-anchor="middle">IMX335 sensor</text>
-  <text x="175" y="186" fill="#f9fafb" font-size="13.5" text-anchor="middle">Arducam 5 MP BSI CMOS</text>
-  <text x="175" y="206" fill="#9ca3af" font-size="12.5" text-anchor="middle">M12 lens - 15-pin FPC cable</text>
-  <text x="175" y="226" fill="#9ca3af" font-size="12.5" text-anchor="middle">raw Bayer + CSI-2 output</text>
-  <text x="175" y="250" fill="#6b7280" font-size="12" text-anchor="middle">5V - ~100 mA active</text>
-
-  <!-- Pi Zero 2 W -->
-  <g filter="url(#glow)">
-    <rect x="470" y="130" width="320" height="150" rx="14" fill="#0f1a2e" stroke="#3b82f6" stroke-width="2.5"/>
-  </g>
-  <text x="630" y="160" fill="#3b82f6" font-size="17" font-weight="bold" text-anchor="middle">Raspberry Pi Zero 2 W</text>
-  <text x="630" y="186" fill="#f9fafb" font-size="13.5" text-anchor="middle">CSI camera connector</text>
-  <text x="630" y="206" fill="#9ca3af" font-size="12.5" text-anchor="middle">Raspberry Pi OS + libcamera</text>
-  <text x="630" y="226" fill="#9ca3af" font-size="12.5" text-anchor="middle">kernel driver -> ISP</text>
-  <text x="630" y="250" fill="#6b7280" font-size="12" text-anchor="middle">auto-exposure - white balance - lens shading</text>
-
-  <!-- rpicam-vid -->
-  <g filter="url(#glow)">
-    <rect x="950" y="130" width="290" height="150" rx="14" fill="#0c1f18" stroke="#10b981" stroke-width="2.5"/>
-  </g>
-  <text x="1095" y="160" fill="#10b981" font-size="17" font-weight="bold" text-anchor="middle">rpicam-vid</text>
-  <text x="1095" y="186" fill="#f9fafb" font-size="13.5" text-anchor="middle">--codec mjpeg --output -</text>
-  <text x="1095" y="206" fill="#9ca3af" font-size="12.5" text-anchor="middle">MJPEG encode, 640x480 default</text>
-  <text x="1095" y="226" fill="#9ca3af" font-size="12.5" text-anchor="middle">compressed JPEG bytes on stdout</text>
-  <text x="1095" y="250" fill="#6b7280" font-size="12" text-anchor="middle">reference libcamera app</text>
-
-  <!-- row 1 arrows -->
-  <line x1="318" y1="205" x2="460" y2="205" stroke="#6b7280" stroke-width="3" marker-end="url(#arrow)"/>
-  <text x="389" y="192" fill="#9ca3af" font-size="12" text-anchor="middle">CSI-2 - 2-lane MIPI</text>
-  <line x1="798" y1="205" x2="940" y2="205" stroke="#6b7280" stroke-width="3" marker-end="url(#arrow)"/>
-  <text x="869" y="192" fill="#9ca3af" font-size="12" text-anchor="middle">encoded stream</text>
-
-  <!-- ============ ROW 2 : capture software ============ -->
-
-  <!-- camera.rs -->
-  <g filter="url(#glow)">
-    <rect x="40" y="360" width="330" height="130" rx="14" fill="#0c1f18" stroke="#10b981" stroke-width="2.5"/>
-  </g>
-  <text x="205" y="390" fill="#10b981" font-size="17" font-weight="bold" text-anchor="middle">camera.rs reader thread</text>
-  <text x="205" y="416" fill="#f9fafb" font-size="13" text-anchor="middle">extract_jpeg() - 4 KB chunk reads</text>
-  <text x="205" y="436" fill="#9ca3af" font-size="12.5" text-anchor="middle">finds complete JPEGs (FF D8 .. FF D9)</text>
-  <text x="205" y="456" fill="#9ca3af" font-size="12.5" text-anchor="middle">drops partial frames</text>
-  <text x="205" y="476" fill="#6b7280" font-size="12" text-anchor="middle">pushes newest into SharedFrame</text>
-
-  <!-- SharedFrame -->
-  <g filter="url(#glow)">
-    <rect x="480" y="360" width="330" height="130" rx="14" fill="#170f26" stroke="#8b5cf6" stroke-width="3"/>
-  </g>
-  <text x="645" y="390" fill="#8b5cf6" font-size="17" font-weight="bold" text-anchor="middle">SharedFrame</text>
-  <text x="645" y="416" fill="#f9fafb" font-size="13" text-anchor="middle">Arc&lt;Mutex&lt;Option&lt;Vec&lt;u8&gt;&gt;&gt;&gt;</text>
-  <text x="645" y="436" fill="#9ca3af" font-size="12.5" text-anchor="middle">ONE source of truth for the latest frame</text>
-  <text x="645" y="456" fill="#9ca3af" font-size="12.5" text-anchor="middle">camera WRITES - readers grab newest</text>
-  <text x="645" y="476" fill="#6b7280" font-size="12" text-anchor="middle">slow viewers miss frames, never queue</text>
-
-  <!-- http / udp -->
-  <g filter="url(#glow)">
-    <rect x="930" y="360" width="310" height="130" rx="14" fill="#0b1c22" stroke="#06b6d4" stroke-width="2.5"/>
-  </g>
-  <text x="1085" y="390" fill="#06b6d4" font-size="16" font-weight="bold" text-anchor="middle">http.rs - port 8000</text>
-  <text x="1085" y="416" fill="#f9fafb" font-size="12.5" text-anchor="middle">multipart/x-mixed-replace</text>
-  <text x="1085" y="436" fill="#9ca3af" font-size="12" text-anchor="middle">any web browser</text>
-  <text x="1085" y="456" fill="#6b7280" font-size="12" text-anchor="middle">UDP 9000 via udp.rs for the app</text>
-
-  <line x1="378" y1="425" x2="470" y2="425" stroke="#34d399" stroke-width="3" marker-end="url(#arrowGreen)"/>
-  <line x1="818" y1="425" x2="920" y2="425" stroke="#60a5fa" stroke-width="3" marker-end="url(#arrowBlue)"/>
-  <line x1="1095" y1="285" x2="1095" y2="350" stroke="#34d399" stroke-width="3" marker-end="url(#arrowGreen)"/>
-  <text x="1110" y="325" fill="#34d399" font-size="12">stdout</text>
-
-  <!-- ============ BOTTOM : setup commands ============ -->
-  <g filter="url(#glow)">
-    <rect x="60" y="540" width="1160" height="150" rx="14" fill="#0d1420" stroke="#3b82f6" stroke-width="1.5"/>
-  </g>
-  <text x="90" y="570" fill="#60a5fa" font-size="14" font-weight="bold">Setup (one time, on the Pi):</text>
-
-  <text x="90" y="600" fill="#9ca3af" font-size="13" font-family="Menlo, Consolas, monospace"># /boot/config.txt - point the CSI port at the IMX335</text>
-  <text x="90" y="622" fill="#e5e7eb" font-size="13" font-family="Menlo, Consolas, monospace">dtoverlay=arducam-pivariety</text>
-  <text x="90" y="644" fill="#e5e7eb" font-size="13" font-family="Menlo, Consolas, monospace">camera_auto_detect=1</text>
-
-  <text x="620" y="600" fill="#9ca3af" font-size="13" font-family="Menlo, Consolas, monospace"># then verify the sensor is seen</text>
-  <text x="620" y="622" fill="#e5e7eb" font-size="13" font-family="Menlo, Consolas, monospace">libcamera-hello --list-cameras</text>
-  <text x="620" y="644" fill="#9ca3af" font-size="13" font-family="Menlo, Consolas, monospace"># and stream MJPEG to the reader thread</text>
-  <text x="620" y="666" fill="#e5e7eb" font-size="13" font-family="Menlo, Consolas, monospace">rpicam-vid --codec mjpeg --output -</text>
-
-  <!-- footer -->
-  <line x1="80" y1="705" x2="1200" y2="705" stroke="#1f2937" stroke-width="1.5"/>
-  <text x="640" y="714" fill="#6b7280" font-size="13" text-anchor="middle">the reader thread hands the same bytes to HTTP and UDP - see stream-pipeline.svg</text>
+  <rect x="1" y="1" width="1118" height="302" rx="16" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1.2"/><text x="28" y="38" class="title">Raspberry Pi IMX335 Hardware Capture Chain</text><text x="28" y="58" class="subtitle">Delegating sensor initialization, ISP tuning, and hardware JPEG encoding to libcamera / rpicam-vid</text><rect x="943" y="20" width="149" height="26" rx="13" fill="#E8F0FE" stroke="#C2D7FA" stroke-width="1"/><text x="1017.5" y="37" text-anchor="middle" class="pill" fill="#1A5FC4">640×480 @ 15 FPS</text><line x1="28" y1="72" x2="1092" y2="72" stroke="#DCE0E7" stroke-width="1"/><g filter="url(#lift)"><rect x="28" y="98" width="224" height="130" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 40,98 L 240,98 Q 252,98 252,102 L 252,103 L 28,103 L 28,102 Q 28,98 40,98 Z" fill="#525C6B"/></g><rect x="40" y="112" width="26" height="26" rx="7" fill="#F1F3F6"/><g transform="translate(43.5,115.5) scale(0.79)" fill="#525C6B"><path d="M14.67 6v4.5c0 .55-.45 1-1 1h-3.33c-.55 0-1-.45-1-1V6c0-.55.45-1 1-1h3.33c.55 0 1 .45 1 1zm2 5.5H20c.55 0 1-.45 1-1V6c0-.55-.45-1-1-1h-3.33c-.55 0-1 .45-1 1v4.5c0 .55.44 1 1 1zm-2 6.5v-4.5c0-.55-.45-1-1-1h-3.33c-.55 0-1 .45-1 1V18c0 .55.45 1 1 1h3.33c.55 0 1-.45 1-1zm1-4.5V18c0 .55.45 1 1 1H20c.55 0 1-.45 1-1v-4.5c0-.55-.45-1-1-1h-3.33c-.56 0-1 .45-1 1zm-8.34-1H4c-.55 0-1 .45-1 1V18c0 .55.45 1 1 1h3.33c.55 0 1-.45 1-1v-4.5c0-.55-.44-1-1-1zm1-2V6c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v4.5c0 .55.45 1 1 1h3.33c.56 0 1-.45 1-1z"/></g><text x="74" y="129.5" class="card-title">Arducam IMX335</text><text x="42" y="153" class="card-body">5 MP 1/2.8&quot; low-light sensor</text><text x="42" y="170.5" class="card-body">2624×1944 12-bit RGGB</text><text x="42" y="188.0" class="card-body">M12 lens · CSI ribbon</text><g filter="url(#lift)"><rect x="300" y="98" width="226" height="130" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 312,98 L 514,98 Q 526,98 526,102 L 526,103 L 300,103 L 300,102 Q 300,98 312,98 Z" fill="#1A5FC4"/></g><rect x="312" y="112" width="26" height="26" rx="7" fill="#E8F0FE"/><g transform="translate(315.5,115.5) scale(0.79)" fill="#1A5FC4"><path d="M22 8c0-.55-.45-1-1-1h-1V5c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-2h1c.55 0 1-.45 1-1s-.45-1-1-1h-1v-2h1c.55 0 1-.45 1-1s-.45-1-1-1h-1V9h1c.55 0 1-.45 1-1zm-5 11H5c-.55 0-1-.45-1-1V6c0-.55.45-1 1-1h12c.55 0 1 .45 1 1v12c0 .55-.45 1-1 1zM6.5 13h4c.28 0 .5.22.5.5v3c0 .28-.22.5-.5.5h-4c-.28 0-.5-.22-.5-.5v-3c0-.28.22-.5.5-.5zm6-6h3c.28 0 .5.22.5.5v2c0 .28-.22.5-.5.5h-3c-.28 0-.5-.22-.5-.5v-2c0-.28.22-.5.5-.5zm-6 0h4c.28 0 .5.22.5.5v4c0 .28-.22.5-.5.5h-4c-.28 0-.5-.22-.5-.5v-4c0-.28.22-.5.5-.5zm6 4h3c.28 0 .5.22.5.5v5c0 .28-.22.5-.5.5h-3c-.28 0-.5-.22-.5-.5v-5c0-.28.22-.5.5-.5z"/></g><text x="346" y="129.5" class="card-title">MIPI CSI-2 + Kernel</text><text x="314" y="153" class="card-mono">camera_auto_detect=0</text><text x="314" y="170.5" class="card-mono">dtoverlay=imx335</text><text x="314" y="188.0" class="card-body">V4L2 / libcamera driver</text><g filter="url(#lift)"><rect x="574" y="98" width="238" height="130" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 586,98 L 800,98 Q 812,98 812,102 L 812,103 L 574,103 L 574,102 Q 574,98 586,98 Z" fill="#6240C4"/></g><rect x="586" y="112" width="26" height="26" rx="7" fill="#EFE9FD"/><g transform="translate(589.5,115.5) scale(0.79)" fill="#6240C4"><path d="m18.04 7.99-.63-1.4-1.4-.63a.5.5 0 0 1 0-.91l1.4-.63.63-1.4a.5.5 0 0 1 .91 0l.63 1.4 1.4.63a.5.5 0 0 1 0 .91l-1.4.63-.63 1.4c-.17.39-.73.39-.91 0zm3.24 4.73-.32-.72a.5.5 0 0 0-.91 0l-.32.72-.73.32a.5.5 0 0 0 0 .91l.72.32.32.73a.5.5 0 0 0 .91 0l.32-.72.73-.32a.5.5 0 0 0 0-.91l-.72-.33zm-5.04 1.65 1.23.93c.4.3.51.86.26 1.3l-1.62 2.8c-.25.44-.79.62-1.25.42l-1.43-.6c-.2.13-.42.26-.64.37l-.19 1.54c-.06.5-.49.88-.99.88H8.38c-.5 0-.93-.38-.99-.88l-.19-1.54c-.22-.11-.43-.23-.64-.37l-1.43.6c-.46.2-1 .02-1.25-.42l-1.62-2.8c-.25-.44-.14-.99.26-1.3l1.23-.93V14c0-.12 0-.25.01-.37l-1.23-.93c-.4-.3-.51-.86-.26-1.3l1.62-2.8c.25-.44.79-.62 1.25-.42l1.43.6c.2-.13.42-.26.64-.37l.19-1.54c.05-.49.48-.87.98-.87h3.23c.5 0 .93.38.99.88l.19 1.54c.22.11.43.23.64.37l1.43-.6c.46-.2 1-.02 1.25.42l1.62 2.8c.25.44.14.99-.26 1.3l-1.23.93c.01.12.01.24.01.37s0 .24-.01.36zM13 14c0-1.66-1.34-3-3-3s-3 1.34-3 3 1.34 3 3 3 3-1.34 3-3z"/></g><text x="620" y="129.5" class="card-title">rpicam-vid Process</text><text x="588" y="153" class="card-body">ISP demosaic + auto-exposure</text><text x="588" y="170.5" class="card-body">Downscale -&gt; 640×480</text><text x="588" y="188.0" class="card-mono">--codec mjpeg --output -</text><g filter="url(#lift)"><rect x="860" y="98" width="232" height="130" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 872,98 L 1080,98 Q 1092,98 1092,102 L 1092,103 L 860,103 L 860,102 Q 860,98 872,98 Z" fill="#0E7168"/></g><rect x="872" y="112" width="26" height="26" rx="7" fill="#DFF4F2"/><g transform="translate(875.5,115.5) scale(0.79)" fill="#0E7168"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16c1.1 0 2-.9 2-2V6a2 2 0 0 0-2-2zm0 14H4V8h16v10zm-8-2c0-.55.45-1 1-1h4c.55 0 1 .45 1 1s-.45 1-1 1h-4c-.55 0-1-.45-1-1zM6.79 9.71a.996.996 0 0 1 1.41 0l2.59 2.59c.39.39.39 1.02 0 1.41L8.2 16.3a.996.996 0 1 1-1.41-1.41L8.67 13l-1.88-1.88a.996.996 0 0 1 0-1.41z"/></g><text x="906" y="129.5" class="card-title">Rust Daemon (stdin)</text><text x="874" y="153" class="card-mono">camera.rs pipe reader</text><text x="874" y="170.5" class="card-body">SOI / EOI JPEG framing</text><text x="874" y="188.0" class="card-body">Latest-frame slot update</text><line x1="252" y1="163" x2="298" y2="163" stroke="#525C6B" stroke-width="1.8" marker-end="url(#arr-gray)"/><text x="275.0" y="155.0" text-anchor="middle" class="edge-lbl" fill="#525C6B">CSI-2</text><line x1="526" y1="163" x2="572" y2="163" stroke="#1A5FC4" stroke-width="1.8" marker-end="url(#arr-blue)"/><text x="549.0" y="155.0" text-anchor="middle" class="edge-lbl" fill="#1A5FC4">RAW</text><line x1="812" y1="163" x2="858" y2="163" stroke="#6240C4" stroke-width="1.8" marker-end="url(#arr-purple)"/><text x="835.0" y="155.0" text-anchor="middle" class="edge-lbl" fill="#6240C4">stdout</text><rect x="28" y="262" width="1064" height="28" rx="8" fill="#DFF4F2" stroke="#B2E3DD" stroke-width="1"/><text x="560.0" y="280" text-anchor="middle" class="footer" fill="#0E7168">Configurable via env vars (PI_STREAM_WIDTH, PI_STREAM_HEIGHT, PI_STREAM_FRAMERATE) without recompilation</text>
 </svg>
