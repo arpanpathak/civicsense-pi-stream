@@ -1,113 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" font-family="Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 384" width="1120" height="384">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #1B1F27; }
+    .title { font-size: 18px; font-weight: 700; letter-spacing: -0.2px; }
+    .subtitle { font-size: 12.5px; fill: #566070; }
+    .zone-lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.45px; text-transform: uppercase; }
+    .card-title { font-size: 12.8px; font-weight: 700; }
+    .card-body { font-size: 11px; fill: #566070; }
+    .card-mono { font-size: 10.5px; font-family: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Consolas, monospace; fill: #1B1F27; font-weight: 500; }
+    .pill { font-size: 10.8px; font-weight: 700; letter-spacing: 0.3px; }
+    .pill-sm { font-size: 10.5px; font-weight: 600; }
+    .tag { font-size: 9.8px; font-weight: 700; letter-spacing: 0.25px; }
+    .edge-lbl { font-size: 10.2px; font-weight: 600; }
+    .footer { font-size: 11.2px; font-weight: 600; }
+  </style>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#111827"/>
-      <stop offset="1" stop-color="#0b1220"/>
-    </linearGradient>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/>
-    </marker>
-    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
-    </marker>
-    <marker id="arrowPink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f472b6"/>
-    </marker>
-    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
-    </marker>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.45"/>
+    <filter id="lift" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.4" flood-color="#1B2430" flood-opacity="0.10"/>
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1B2430" flood-opacity="0.08"/>
     </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1A5FC4"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1B7A3A"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#9A5600"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#BF3620"/></marker><marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#6240C4"/></marker><marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0E7168"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#525C6B"/></marker>
   </defs>
-
-  <rect width="1280" height="640" fill="url(#bg)"/>
-
-  <!-- title -->
-  <text x="640" y="52" fill="#f9fafb" font-size="32" font-weight="bold" text-anchor="middle">CivicSense Pi Stream - Frame Pipeline</text>
-  <text x="640" y="84" fill="#9ca3af" font-size="18" text-anchor="middle">IMX335 -> rpicam-vid -> one shared frame -> HTTP + UDP fans-out - 100% on-device, zero cloud</text>
-
-  <!-- ================= ROW 1 : capture chain ================= -->
-
-  <!-- IMX335 sensor -->
-  <g filter="url(#glow)">
-    <rect x="50" y="140" width="330" height="124" rx="14" fill="#1a1609" stroke="#f59e0b" stroke-width="2.5"/>
-  </g>
-  <text x="215" y="172" fill="#f59e0b" font-size="17" font-weight="bold" text-anchor="middle">IMX335 sensor</text>
-  <text x="215" y="198" fill="#f9fafb" font-size="14" text-anchor="middle">Arducam - libcamera CSI + ISP</text>
-  <text x="215" y="220" fill="#9ca3af" font-size="13" text-anchor="middle">hardware MJPEG encode -> byte stream</text>
-  <text x="215" y="240" fill="#6b7280" font-size="12" text-anchor="middle">5V 2.5A - /dev/video0</text>
-
-  <!-- rpicam-vid -->
-  <g filter="url(#glow)">
-    <rect x="475" y="140" width="330" height="124" rx="14" fill="#0f1a2e" stroke="#3b82f6" stroke-width="2.5"/>
-  </g>
-  <text x="640" y="172" fill="#3b82f6" font-size="17" font-weight="bold" text-anchor="middle">rpicam-vid (child process)</text>
-  <text x="640" y="198" fill="#f9fafb" font-size="14" text-anchor="middle">--codec mjpeg --output -</text>
-  <text x="640" y="220" fill="#9ca3af" font-size="13" text-anchor="middle">encapsulates libcamera complexity</text>
-  <text x="640" y="240" fill="#6b7280" font-size="12" text-anchor="middle">compressed JPEG frames on stdout</text>
-
-  <!-- camera.rs -->
-  <g filter="url(#glow)">
-    <rect x="900" y="140" width="330" height="124" rx="14" fill="#0c1f18" stroke="#10b981" stroke-width="2.5"/>
-  </g>
-  <text x="1065" y="172" fill="#10b981" font-size="17" font-weight="bold" text-anchor="middle">camera.rs reader thread</text>
-  <text x="1065" y="198" fill="#f9fafb" font-size="14" text-anchor="middle">extract_jpeg() - 4 KB chunk reads</text>
-  <text x="1065" y="220" fill="#9ca3af" font-size="13" text-anchor="middle">finds complete JPEGs (FF D8 .. FF D9)</text>
-  <text x="1065" y="242" fill="#6b7280" font-size="12" text-anchor="middle">drops partial frames, keeps newest</text>
-
-  <!-- row 1 arrows -->
-  <line x1="388" y1="200" x2="465" y2="200" stroke="#6b7280" stroke-width="3" marker-end="url(#arrow)"/>
-  <line x1="813" y1="200" x2="890" y2="200" stroke="#6b7280" stroke-width="3" marker-end="url(#arrow)"/>
-
-  <!-- ================= ROW 2 : shared frame hub + fan-out ================= -->
-
-  <!-- SharedFrame hub -->
-  <g filter="url(#glow)">
-    <rect x="400" y="360" width="480" height="150" rx="16" fill="#170f26" stroke="#8b5cf6" stroke-width="3"/>
-  </g>
-  <text x="640" y="398" fill="#8b5cf6" font-size="18" font-weight="bold" text-anchor="middle">SharedFrame = Arc&lt;Mutex&lt;Option&lt;Vec&lt;u8&gt;&gt;&gt;&gt;</text>
-  <text x="640" y="428" fill="#f9fafb" font-size="14" text-anchor="middle">the ONE source of truth for the latest frame</text>
-  <text x="640" y="452" fill="#9ca3af" font-size="13" text-anchor="middle">camera thread WRITES - readers grab the newest</text>
-  <text x="640" y="474" fill="#6b7280" font-size="12" text-anchor="middle">never queues - a slow viewer simply misses frames</text>
-
-  <!-- http.rs fan-out -->
-  <g filter="url(#glow)">
-    <rect x="40" y="380" width="270" height="110" rx="14" fill="#0b1c22" stroke="#06b6d4" stroke-width="2.5"/>
-  </g>
-  <text x="175" y="410" fill="#06b6d4" font-size="16" font-weight="bold" text-anchor="middle">http.rs - port 8000</text>
-  <text x="175" y="436" fill="#f9fafb" font-size="13" text-anchor="middle">multipart/x-mixed-replace</text>
-  <text x="175" y="456" fill="#9ca3af" font-size="12" text-anchor="middle">each part = one JPEG</text>
-  <text x="175" y="474" fill="#6b7280" font-size="12" text-anchor="middle">any web browser, no JS</text>
-
-  <!-- udp.rs fan-out -->
-  <g filter="url(#glow)">
-    <rect x="970" y="380" width="270" height="110" rx="14" fill="#240d18" stroke="#ec4899" stroke-width="2.5"/>
-  </g>
-  <text x="1105" y="410" fill="#ec4899" font-size="16" font-weight="bold" text-anchor="middle">udp.rs - UDP 9000</text>
-  <text x="1105" y="436" fill="#f9fafb" font-size="13" text-anchor="middle">16-byte header + JPEG datagram</text>
-  <text x="1105" y="456" fill="#9ca3af" font-size="12" text-anchor="middle">broadcast / unicast</text>
-  <text x="1105" y="474" fill="#6b7280" font-size="12" text-anchor="middle">CivicSense phone app</text>
-
-  <!-- camera.rs -> SharedFrame arrow -->
-  <path d="M 1065 268 L 850 360" fill="none" stroke="#34d399" stroke-width="3.5" marker-end="url(#arrowGreen)"/>
-  <text x="957" y="300" fill="#34d399" font-size="12" text-anchor="middle">newest complete JPEG</text>
-
-  <!-- SharedFrame -> http.rs -->
-  <line x1="394" y1="420" x2="305" y2="420" stroke="#22d3ee" stroke-width="3.5" marker-end="url(#arrowCyan)"/>
-  <text x="355" y="408" fill="#22d3ee" font-size="12" text-anchor="middle">grab latest</text>
-
-  <!-- SharedFrame -> udp.rs -->
-  <line x1="886" y1="420" x2="975" y2="420" stroke="#f472b6" stroke-width="3.5" marker-end="url(#arrowPink)"/>
-  <text x="925" y="408" fill="#f472b6" font-size="12" text-anchor="middle">grab latest</text>
-
-  <!-- consumers -->
-  <text x="175" y="548" fill="#f9fafb" font-size="15" font-weight="bold" text-anchor="middle">🖥️ Any web browser</text>
-  <line x1="175" y1="492" x2="175" y2="528" stroke="#22d3ee" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arrowCyan)"/>
-  <text x="1105" y="548" fill="#f9fafb" font-size="15" font-weight="bold" text-anchor="middle">📱 CivicSense app - Candle YOLOv8</text>
-  <line x1="1105" y1="492" x2="1105" y2="528" stroke="#f472b6" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arrowPink)"/>
-
-  <!-- footer -->
-  <line x1="80" y1="590" x2="1200" y2="590" stroke="#1f2937" stroke-width="1.5"/>
-  <text x="640" y="616" fill="#6b7280" font-size="15" text-anchor="middle">every hop stays on the car's network - frames never leave the vehicle</text>
+  <rect x="1" y="1" width="1118" height="382" rx="16" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1.2"/><text x="28" y="38" class="title">Latest-Frame Store &amp; Dual-Transport Fan-Out</text><text x="28" y="58" class="subtitle">Single-slot latest-JPEG synchronization prevents viewer backpressure from queueing stale video frames</text><rect x="920" y="20" width="172" height="26" rx="13" fill="#FFF2DC" stroke="#FDDDA3" stroke-width="1"/><text x="1006.0" y="37" text-anchor="middle" class="pill" fill="#9A5600">ZERO FRAME QUEUEING</text><line x1="28" y1="72" x2="1092" y2="72" stroke="#DCE0E7" stroke-width="1"/><g filter="url(#lift)"><rect x="28" y="130" width="226" height="152" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 40,130 L 242,130 Q 254,130 254,134 L 254,135 L 28,135 L 28,134 Q 28,130 40,130 Z" fill="#1A5FC4"/></g><rect x="40" y="144" width="26" height="26" rx="7" fill="#E8F0FE"/><g transform="translate(43.5,147.5) scale(0.79)" fill="#1A5FC4"><path d="M8 6.82v10.36c0 .79.87 1.27 1.54.84l8.14-5.18a1 1 0 0 0 0-1.69L9.54 5.98A.998.998 0 0 0 8 6.82z"/></g><text x="74" y="161.5" class="card-title">camera.rs Reader</text><text x="42" y="185" class="card-body">Spawns rpicam-vid</text><text x="42" y="202.5" class="card-mono">Scans FFD8 .. FFD9</text><text x="42" y="220.0" class="card-body">Extracts complete JPEG</text><text x="42" y="237.5" class="card-body">Dedicated OS thread</text><g filter="url(#lift)"><rect x="304" y="130" width="240" height="152" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 316,130 L 532,130 Q 544,130 544,134 L 544,135 L 304,135 L 304,134 Q 304,130 316,130 Z" fill="#9A5600"/></g><rect x="316" y="144" width="26" height="26" rx="7" fill="#FFF2DC"/><g transform="translate(319.5,147.5) scale(0.79)" fill="#9A5600"><path d="M14 9h-4c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1zm-1 4h-2v-2h2v2zm8-3c0-.55-.45-1-1-1h-1V7c0-1.1-.9-2-2-2h-2V4c0-.55-.45-1-1-1s-1 .45-1 1v1h-2V4c0-.55-.45-1-1-1s-1 .45-1 1v1H7c-1.1 0-2 .9-2 2v2H4c-.55 0-1 .45-1 1s.45 1 1 1h1v2H4c-.55 0-1 .45-1 1s.45 1 1 1h1v2c0 1.1.9 2 2 2h2v1c0 .55.45 1 1 1s1-.45 1-1v-1h2v1c0 .55.45 1 1 1s1-.45 1-1v-1h2c1.1 0 2-.9 2-2v-2h1c.55 0 1-.45 1-1s-.45-1-1-1h-1v-2h1c.55 0 1-.45 1-1zm-5 7H8c-.55 0-1-.45-1-1V8c0-.55.45-1 1-1h8c.55 0 1 .45 1 1v8c0 .55-.45 1-1 1z"/></g><text x="350" y="161.5" class="card-title">SharedFrame Store</text><text x="318" y="185" class="card-mono">frame.rs latest-JPEG slot</text><text x="318" y="202.5" class="card-body">Overwrites prior frame</text><text x="318" y="220.0" class="card-body">Slow clients skip cleanly</text><text x="318" y="237.5" class="card-body">Always serves freshest frame</text><rect x="474" y="254" width="58" height="19" rx="9.5" fill="#FFF2DC" stroke="#FDDDA3" stroke-width="0.8"/><text x="503.0" y="267" text-anchor="middle" class="tag" fill="#9A5600">1-SLOT</text><g filter="url(#lift)"><rect x="614" y="94" width="478" height="108" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 626,94 L 1080,94 Q 1092,94 1092,98 L 1092,99 L 614,99 L 614,98 Q 614,94 626,94 Z" fill="#1B7A3A"/></g><rect x="626" y="108" width="26" height="26" rx="7" fill="#E4F5E9"/><g transform="translate(629.5,111.5) scale(0.79)" fill="#1B7A3A"><path d="M19 13H5c-1.1 0-2 .9-2 2v4c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-4c0-1.1-.9-2-2-2zM7 19c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM19 3H5c-1.1 0-2 .9-2 2v4c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM7 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></g><text x="660" y="125.5" class="card-title">http.rs · HTTP MJPEG Server (:8000)</text><text x="628" y="149" class="card-mono">multipart/x-mixed-replace; boundary=frame</text><text x="628" y="166.5" class="card-body">Serves web browsers (plain &lt;img&gt; tag, no JS) and civicsense-stream-client</text><rect x="1008" y="174" width="72" height="19" rx="9.5" fill="#E4F5E9" stroke="#BCE4C8" stroke-width="0.8"/><text x="1044.0" y="187" text-anchor="middle" class="tag" fill="#1B7A3A">TCP HTTP</text><g filter="url(#lift)"><rect x="614" y="218" width="478" height="108" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 626,218 L 1080,218 Q 1092,218 1092,222 L 1092,223 L 614,223 L 614,222 Q 614,218 626,218 Z" fill="#6240C4"/></g><rect x="626" y="232" width="26" height="26" rx="7" fill="#EFE9FD"/><g transform="translate(629.5,235.5) scale(0.79)" fill="#6240C4"><path d="M15 22h4c1.1 0 2-.9 2-2v-3c0-1.1-.9-2-2-2h-1v-2c0-1.1-.9-2-2-2h-3V9h1c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v3c0 1.1.9 2 2 2h1v2H8c-1.1 0-2 .9-2 2v2H5c-1.1 0-2 .9-2 2v3c0 1.1.9 2 2 2h4c1.1 0 2-.9 2-2v-3c0-1.1-.9-2-2-2H8v-2h8v2h-1c-1.1 0-2 .9-2 2v3c0 1.1.9 2 2 2z"/></g><text x="660" y="249.5" class="card-title">udp.rs · Fragmented UDP Broadcaster (:9000)</text><text x="628" y="273" class="card-mono">16-byte little-endian PIST header · fragments &gt; 65,491 B</text><text x="628" y="290.5" class="card-body">Broadcast 255.255.255.255 + PING/PONG unicast discovery</text><rect x="1008" y="298" width="72" height="19" rx="9.5" fill="#EFE9FD" stroke="#D8CBF8" stroke-width="0.8"/><text x="1044.0" y="311" text-anchor="middle" class="tag" fill="#6240C4">UDP PIST</text><line x1="254" y1="206" x2="302" y2="206" stroke="#1A5FC4" stroke-width="1.8" marker-end="url(#arr-blue)"/><text x="278.0" y="198.0" text-anchor="middle" class="edge-lbl" fill="#1A5FC4">JPEG</text><polyline points="544,178 578,178 578,148 612,148" fill="none" stroke="#1B7A3A" stroke-width="1.8" marker-end="url(#arr-green)"/><text x="576" y="136" text-anchor="middle" class="edge-lbl" fill="#1B7A3A">HTTP</text><polyline points="544,234 578,234 578,272 612,272" fill="none" stroke="#6240C4" stroke-width="1.8" marker-end="url(#arr-purple)"/><text x="576" y="290" text-anchor="middle" class="edge-lbl" fill="#6240C4">UDP</text><rect x="28" y="342" width="1064" height="28" rx="8" fill="#DFF4F2" stroke="#B2E3DD" stroke-width="1"/><text x="560.0" y="360" text-anchor="middle" class="footer" fill="#0E7168">Compiled into 3 thin binaries sharing src/*.rs: pi_stream_http · pi_stream_udp · pi_stream (all-in-one)</text>
 </svg>

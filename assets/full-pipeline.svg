@@ -1,98 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="620" viewBox="0 0 1280 620" font-family="Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 336" width="1060" height="336">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #1B1F27; }
+    .title { font-size: 18px; font-weight: 700; letter-spacing: -0.2px; }
+    .subtitle { font-size: 12.5px; fill: #566070; }
+    .zone-lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.45px; text-transform: uppercase; }
+    .card-title { font-size: 12.8px; font-weight: 700; }
+    .card-body { font-size: 11px; fill: #566070; }
+    .card-mono { font-size: 10.5px; font-family: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Consolas, monospace; fill: #1B1F27; font-weight: 500; }
+    .pill { font-size: 10.8px; font-weight: 700; letter-spacing: 0.3px; }
+    .pill-sm { font-size: 10.5px; font-weight: 600; }
+    .tag { font-size: 9.8px; font-weight: 700; letter-spacing: 0.25px; }
+    .edge-lbl { font-size: 10.2px; font-weight: 600; }
+    .footer { font-size: 11.2px; font-weight: 600; }
+  </style>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#111827"/>
-      <stop offset="1" stop-color="#0b1220"/>
-    </linearGradient>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/>
-    </marker>
-    <marker id="arrowPink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f472b6"/>
-    </marker>
-    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
-    </marker>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.45"/>
+    <filter id="lift" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.4" flood-color="#1B2430" flood-opacity="0.10"/>
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1B2430" flood-opacity="0.08"/>
     </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1A5FC4"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1B7A3A"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#9A5600"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#BF3620"/></marker><marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#6240C4"/></marker><marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0E7168"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#525C6B"/></marker>
   </defs>
-
-  <rect width="1280" height="620" fill="url(#bg)"/>
-
-  <!-- title -->
-  <text x="640" y="50" fill="#f9fafb" font-size="30" font-weight="bold" text-anchor="middle">CivicSense Full Pipeline - Produce -&gt; Perceive -&gt; Consume</text>
-  <text x="640" y="80" fill="#9ca3af" font-size="17" text-anchor="middle">three repos, one on-device chain: capture -> detect -> decide -> alert</text>
-
-  <!-- ============ STAGE 1 : Pi Stream (produce) ============ -->
-  <g filter="url(#glow)">
-    <rect x="40" y="140" width="360" height="300" rx="16" fill="#0f1a2e" stroke="#3b82f6" stroke-width="3"/>
-  </g>
-  <text x="220" y="172" fill="#3b82f6" font-size="18" font-weight="bold" text-anchor="middle">1 - Pi Stream</text>
-  <text x="220" y="194" fill="#9ca3af" font-size="13" text-anchor="middle">this repo - PRODUCES the stream</text>
-  <line x1="100" y1="210" x2="340" y2="210" stroke="#1f2937" stroke-width="1.5"/>
-
-  <text x="220" y="238" fill="#f9fafb" font-size="13.5" text-anchor="middle">IMX335 camera capture</text>
-  <text x="220" y="258" fill="#9ca3af" font-size="12.5" text-anchor="middle">rpicam-vid -> MJPEG on stdout</text>
-  <text x="220" y="278" fill="#9ca3af" font-size="12.5" text-anchor="middle">camera.rs -> SharedFrame</text>
-  <text x="220" y="298" fill="#9ca3af" font-size="12.5" text-anchor="middle">HTTP :8000 (browser)</text>
-  <text x="220" y="318" fill="#9ca3af" font-size="12.5" text-anchor="middle">UDP 9000 (phone app)</text>
-
-  <rect x="100" y="336" width="240" height="40" rx="10" fill="#0d1b33" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="220" y="361" fill="#60a5fa" font-size="12.5" text-anchor="middle">output: live MJPEG frames</text>
-
-  <text x="220" y="412" fill="#6b7280" font-size="12" text-anchor="middle">Pi Zero 2 W - 100% Rust</text>
-
-  <!-- ============ STAGE 2 : Stream Client (perceive) ============ -->
-  <g filter="url(#glow)">
-    <rect x="460" y="140" width="360" height="300" rx="16" fill="#0c1f18" stroke="#10b981" stroke-width="3"/>
-  </g>
-  <text x="640" y="172" fill="#10b981" font-size="18" font-weight="bold" text-anchor="middle">2 - Stream Client</text>
-  <text x="640" y="194" fill="#9ca3af" font-size="13" text-anchor="middle">civicsense-stream-client - PERCEIVES</text>
-  <line x1="520" y1="210" x2="760" y2="210" stroke="#1f2937" stroke-width="1.5"/>
-
-  <text x="640" y="238" fill="#f9fafb" font-size="13.5" text-anchor="middle">consumes the MJPEG stream</text>
-  <text x="640" y="258" fill="#9ca3af" font-size="12.5" text-anchor="middle">Candle YOLOv8n - pure Rust ML</text>
-  <text x="640" y="278" fill="#9ca3af" font-size="12.5" text-anchor="middle">on-device object detection</text>
-  <text x="640" y="298" fill="#9ca3af" font-size="12.5" text-anchor="middle">NMS -> tracked detections</text>
-
-  <rect x="520" y="336" width="240" height="40" rx="10" fill="#0d1f18" stroke="#10b981" stroke-width="1.5"/>
-  <text x="640" y="361" fill="#34d399" font-size="12.5" text-anchor="middle">output: detections + classes</text>
-
-  <text x="640" y="412" fill="#6b7280" font-size="12" text-anchor="middle">edge device - 100% on-device</text>
-
-  <!-- ============ STAGE 3 : Main repo (consume) ============ -->
-  <g filter="url(#glow)">
-    <rect x="880" y="140" width="360" height="300" rx="16" fill="#170f26" stroke="#a855f7" stroke-width="3"/>
-  </g>
-  <text x="1060" y="172" fill="#a855f7" font-size="18" font-weight="bold" text-anchor="middle">3 - Main CivicSense</text>
-  <text x="1060" y="194" fill="#9ca3af" font-size="13" text-anchor="middle">driving-civicsense-vision-model - CONSUMES</text>
-  <line x1="940" y1="210" x2="1180" y2="210" stroke="#1f2937" stroke-width="1.5"/>
-
-  <text x="1060" y="238" fill="#f9fafb" font-size="13.5" text-anchor="middle">decision engine (Rust)</text>
-  <text x="1060" y="258" fill="#9ca3af" font-size="12.5" text-anchor="middle">intersection / lane / hazard modules</text>
-  <text x="1060" y="278" fill="#9ca3af" font-size="12.5" text-anchor="middle">Deep SORT + Kalman tracks</text>
-  <text x="1060" y="298" fill="#9ca3af" font-size="12.5" text-anchor="middle">alert priority engine</text>
-
-  <rect x="940" y="336" width="240" height="40" rx="10" fill="#1c0f26" stroke="#a855f7" stroke-width="1.5"/>
-  <text x="1060" y="361" fill="#c084fc" font-size="12.5" text-anchor="middle">output: voice / haptic / LED alerts</text>
-
-  <text x="1060" y="412" fill="#6b7280" font-size="12" text-anchor="middle">Jetson - KMP companion app</text>
-
-  <!-- ============ ARROWS BETWEEN STAGES ============ -->
-  <line x1="408" y1="290" x2="452" y2="290" stroke="#6b7280" stroke-width="3.5" marker-end="url(#arrow)"/>
-  <line x1="828" y1="290" x2="872" y2="290" stroke="#6b7280" stroke-width="3.5" marker-end="url(#arrow)"/>
-  <text x="430" y="276" fill="#f472b6" font-size="12" text-anchor="middle">MJPEG</text>
-  <text x="848" y="262" fill="#34d399" font-size="11" text-anchor="middle">detections</text>
-
-  <!-- ============ PRIVACY STRIP ============ -->
-  <g filter="url(#glow)">
-    <rect x="200" y="490" width="880" height="70" rx="14" fill="#0d1420" stroke="#10b981" stroke-width="2"/>
-  </g>
-  <text x="640" y="518" fill="#34d399" font-size="16" font-weight="bold" text-anchor="middle">Zero cloud. Every stage stays inside the car.</text>
-  <text x="640" y="542" fill="#9ca3af" font-size="13" text-anchor="middle">capture, perception, and decisions all run on devices you own - frames never leave the vehicle</text>
-
-  <!-- footer -->
-  <line x1="80" y1="585" x2="1200" y2="585" stroke="#1f2937" stroke-width="1.5"/>
-  <text x="640" y="608" fill="#6b7280" font-size="13" text-anchor="middle">repo roles: produce (this repo) -> perceive (stream client) -> consume (main repo)</text>
+  <rect x="1" y="1" width="1058" height="334" rx="16" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1.2"/><text x="28" y="38" class="title">CivicSense Distributed Edge Stack</text><text x="28" y="58" class="subtitle">End-to-end in-vehicle dataflow: produce (Pi Stream) -&gt; perceive (Stream Client) -&gt; reason (CivicSense Core)</text><rect x="898" y="20" width="134" height="26" rx="13" fill="#DFF4F2" stroke="#B2E3DD" stroke-width="1"/><text x="965.0" y="37" text-anchor="middle" class="pill" fill="#0E7168">PURE RUST EDGE</text><line x1="28" y1="72" x2="1032" y2="72" stroke="#DCE0E7" stroke-width="1"/><rect x="24" y="86" width="1012" height="188" rx="14" fill="#F1F3F6" stroke="#DCE0E7" stroke-width="1.2" stroke-dasharray="6,4"/><text x="40" y="108" class="zone-lbl" fill="#525C6B">Local In-Vehicle Network (Zero Cloud Uplink)</text><g filter="url(#lift)"><rect x="42" y="118" width="292" height="138" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 54,118 L 322,118 Q 334,118 334,122 L 334,123 L 42,123 L 42,122 Q 42,118 54,118 Z" fill="#0E7168"/></g><rect x="54" y="132" width="26" height="26" rx="7" fill="#DFF4F2"/><g transform="translate(57.5,135.5) scale(0.79)" fill="#0E7168"><path d="M15 22h4c1.1 0 2-.9 2-2v-3c0-1.1-.9-2-2-2h-1v-2c0-1.1-.9-2-2-2h-3V9h1c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v3c0 1.1.9 2 2 2h1v2H8c-1.1 0-2 .9-2 2v2H5c-1.1 0-2 .9-2 2v3c0 1.1.9 2 2 2h4c1.1 0 2-.9 2-2v-3c0-1.1-.9-2-2-2H8v-2h8v2h-1c-1.1 0-2 .9-2 2v3c0 1.1.9 2 2 2z"/></g><text x="88" y="149.5" class="card-title">1. Produce · Pi Stream</text><text x="56" y="173" class="card-body">Pi Zero 2 W + Arducam IMX335</text><text x="56" y="190.5" class="card-body">HTTP MJPEG (:8000) + UDP (:9000)</text><text x="56" y="208.0" class="card-mono">~50 MB RAM · ~1 W · Zero Python</text><rect x="243" y="228" width="79" height="19" rx="9.5" fill="#DFF4F2" stroke="#B2E3DD" stroke-width="0.8"/><text x="282.5" y="241" text-anchor="middle" class="tag" fill="#0E7168">THIS REPO</text><g filter="url(#lift)"><rect x="386" y="118" width="292" height="138" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 398,118 L 666,118 Q 678,118 678,122 L 678,123 L 386,123 L 386,122 Q 386,118 398,118 Z" fill="#1A5FC4"/></g><rect x="398" y="132" width="26" height="26" rx="7" fill="#E8F0FE"/><g transform="translate(401.5,135.5) scale(0.79)" fill="#1A5FC4"><path d="M12.6 18.06c-.36.28-.87.28-1.23 0l-6.15-4.78a.991.991 0 0 0-1.22 0 .997.997 0 0 0 0 1.57l6.76 5.26c.72.56 1.73.56 2.46 0l6.76-5.26c.51-.4.51-1.17 0-1.57l-.01-.01a.991.991 0 0 0-1.22 0l-6.15 4.79zm.63-3.02 6.76-5.26c.51-.4.51-1.18 0-1.58l-6.76-5.26c-.72-.56-1.73-.56-2.46 0L4.01 8.21c-.51.4-.51 1.18 0 1.58l6.76 5.26c.72.56 1.74.56 2.46-.01z"/></g><text x="432" y="149.5" class="card-title">2. Perceive · Stream Client</text><text x="400" y="173" class="card-body">Async reqwest + tokio consumer</text><text x="400" y="190.5" class="card-body">Candle YOLOv8n (pure Rust ML)</text><text x="400" y="208.0" class="card-mono">NMS + Bounding-Box Tracks</text><rect x="587" y="228" width="79" height="19" rx="9.5" fill="#E8F0FE" stroke="#C2D7FA" stroke-width="0.8"/><text x="626.5" y="241" text-anchor="middle" class="tag" fill="#1A5FC4">CANDLE ML</text><g filter="url(#lift)"><rect x="730" y="118" width="288" height="138" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 742,118 L 1006,118 Q 1018,118 1018,122 L 1018,123 L 730,123 L 730,122 Q 730,118 742,118 Z" fill="#1B7A3A"/></g><rect x="742" y="132" width="26" height="26" rx="7" fill="#E4F5E9"/><g transform="translate(745.5,135.5) scale(0.79)" fill="#1B7A3A"><path d="m15.83 10.29-2.12-2.12a.996.996 0 1 1 1.41-1.41l1.41 1.41 3.54-3.54a.996.996 0 1 1 1.41 1.41l-4.24 4.24c-.39.4-1.02.4-1.41.01zM10 7H3c-.55 0-1 .45-1 1s.45 1 1 1h7c.55 0 1-.45 1-1s-.45-1-1-1zm10.29 5.71a.996.996 0 0 0-1.41 0L17 14.59l-1.88-1.88a.996.996 0 1 0-1.41 1.41L15.59 16l-1.88 1.88a.996.996 0 1 0 1.41 1.41L17 17.41l1.88 1.88a.996.996 0 1 0 1.41-1.41L18.41 16l1.88-1.88a.996.996 0 0 0 0-1.41zM10 15H3c-.55 0-1 .45-1 1s.45 1 1 1h7c.55 0 1-.45 1-1s-.45-1-1-1z"/></g><text x="776" y="149.5" class="card-title">3. Reason · CivicSense Core</text><text x="744" y="173" class="card-body">Deep SORT + Kalman + Rules</text><text x="744" y="190.5" class="card-body">Blocked-box &amp; dilemma-zone safety</text><text x="744" y="208.0" class="card-mono">Voice HUD + gRPC KMP App</text><rect x="934" y="228" width="72" height="19" rx="9.5" fill="#E4F5E9" stroke="#BCE4C8" stroke-width="0.8"/><text x="970.0" y="241" text-anchor="middle" class="tag" fill="#1B7A3A">AGPL-3.0</text><line x1="334" y1="187" x2="384" y2="187" stroke="#0E7168" stroke-width="1.8" marker-end="url(#arr-teal)"/><text x="359.0" y="179.0" text-anchor="middle" class="edge-lbl" fill="#0E7168">MJPEG</text><line x1="678" y1="187" x2="728" y2="187" stroke="#1A5FC4" stroke-width="1.8" marker-end="url(#arr-blue)"/><text x="703.0" y="179.0" text-anchor="middle" class="edge-lbl" fill="#1A5FC4">Tracks</text><rect x="28" y="294" width="1004" height="28" rx="8" fill="#DFF4F2" stroke="#B2E3DD" stroke-width="1"/><text x="530.0" y="312" text-anchor="middle" class="footer" fill="#0E7168">Modular licensing: streaming &amp; perception plumbing (MIT) · core decision system (AGPL-3.0) · companion app (Apache-2.0)</text>
 </svg>
