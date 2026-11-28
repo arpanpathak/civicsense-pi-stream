@@ -32,11 +32,32 @@ Frames are captured via `rpicam-vid` (libcamera) over `stdout`, stored in a sing
 
 ## Role in the CivicSense Pipeline
 
-| Repository | Pipeline Stage | Responsibility |
-| :--- | :--- | :--- |
-| **[civicsense-pi-stream](https://github.com/arpanpathak/civicsense-pi-stream)** *(this repo)* | **Produce** | CSI capture and live HTTP MJPEG / UDP frame distribution |
-| **[civicsense-stream-client](https://github.com/arpanpathak/civicsense-stream-client)** | **Perceive** | Pure-Rust YOLOv8n inference (Candle) consuming the MJPEG stream |
-| **[driving-civicsense-vision-model](https://github.com/arpanpathak/driving-civicsense-vision-model)** | **Reason** | Deep SORT tracking, kinematic decision engine, and prioritized alerts |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="34%" align="left">Repository</th>
+      <th width="16%" align="center">Stage</th>
+      <th width="50%" align="left">Responsibility</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong><a href="https://github.com/arpanpathak/civicsense-pi-stream">civicsense-pi-stream</a></strong><br/><sub>This repository</sub></td>
+      <td align="center"><img src="https://img.shields.io/badge/Produce-1D4ED8?style=flat-square" alt="Produce"/></td>
+      <td>CSI capture and live HTTP MJPEG / UDP frame distribution</td>
+    </tr>
+    <tr>
+      <td><strong><a href="https://github.com/arpanpathak/civicsense-stream-client">civicsense-stream-client</a></strong><br/><sub>Candle inference consumer</sub></td>
+      <td align="center"><img src="https://img.shields.io/badge/Perceive-0F766E?style=flat-square" alt="Perceive"/></td>
+      <td>Pure-Rust YOLOv8n inference (Candle) consuming the MJPEG stream</td>
+    </tr>
+    <tr>
+      <td><strong><a href="https://github.com/arpanpathak/driving-civicsense-vision-model">driving-civicsense-vision-model</a></strong><br/><sub>Core safety engine</sub></td>
+      <td align="center"><img src="https://img.shields.io/badge/Reason-6D28D9?style=flat-square" alt="Reason"/></td>
+      <td>Deep SORT tracking, kinematic decision engine, and prioritized alerts</td>
+    </tr>
+  </tbody>
+</table>
 
 <p align="center">
   <img src="assets/full-pipeline.svg" alt="CivicSense end-to-end edge pipeline: Pi Stream produces frames, Stream Client runs inference, and CivicSense reasons on-device" width="940"/>
@@ -48,11 +69,36 @@ Frames are captured via `rpicam-vid` (libcamera) over `stdout`, stored in a sing
 
 The crate ships one shared library (`src/*.rs`) and three thin binaries targeting distinct transport profiles:
 
-| Binary | Transport | Port | Use Case |
-| :--- | :--- | :--- | :--- |
-| `pi_stream_http` | HTTP `multipart/x-mixed-replace` | `8000` | Browser preview (`<img>` tag, no JS) and HTTP inference clients |
-| `pi_stream_udp` | Fragmented UDP datagrams (`PIST` header) | `9000` | Broadcast or unicast feed to mobile companion apps |
-| `pi_stream` | HTTP + UDP concurrently | `8000` / `9000` | Default all-in-one deployment for standalone in-vehicle hotspot mode |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="20%" align="left">Binary</th>
+      <th width="28%" align="left">Transport</th>
+      <th width="14%" align="center">Port</th>
+      <th width="38%" align="left">Use Case</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>pi_stream_http</code></td>
+      <td>HTTP <code>multipart/x-mixed-replace</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/8000-1D4ED8?style=flat-square" alt="8000"/></td>
+      <td>Browser preview (<code>&lt;img&gt;</code> tag, no JS) and HTTP inference clients</td>
+    </tr>
+    <tr>
+      <td><code>pi_stream_udp</code></td>
+      <td>Fragmented UDP (<code>PIST</code> header)</td>
+      <td align="center"><img src="https://img.shields.io/badge/9000-0E7490?style=flat-square" alt="9000"/></td>
+      <td>Broadcast or unicast feed to mobile companion apps</td>
+    </tr>
+    <tr>
+      <td><code>pi_stream</code></td>
+      <td>HTTP + UDP concurrently</td>
+      <td align="center"><img src="https://img.shields.io/badge/8000_+_9000-047857?style=flat-square" alt="8000 + 9000"/></td>
+      <td>Default all-in-one deployment for standalone in-vehicle hotspot mode</td>
+    </tr>
+  </tbody>
+</table>
 
 <p align="center">
   <img src="assets/camera-pipeline.svg" alt="Camera capture pipeline: Arducam IMX335 -> CSI-2 -> libcamera -> rpicam-vid -> MJPEG stdout" width="920"/>
@@ -88,12 +134,20 @@ Verify the HTTP stream at `http://<pi-ip>:8000` or listen for UDP broadcasts on 
 
 ### Bill of Materials
 
-| Component | Notes |
-| :--- | :--- |
-| **Raspberry Pi Zero 2 W** (or Pi 3/4/5) | Reference 512 MB ARMv7/ARM64 node |
-| **Arducam 5 MP IMX335 CSI module** | Low-light 1/2.8" sensor with M12 lens and 15–22 pin CSI ribbon |
-| **5 V / 2.5 A power supply** | Prevents brownouts during camera ISP spikes |
-| **microSD card (≥ 8 GB, A2)** | Raspberry Pi OS Lite (32-bit or 64-bit) |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="36%" align="left">Component</th>
+      <th width="64%" align="left">Specification &amp; Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Raspberry Pi Zero 2 W</strong><br/><sub>or Pi 3 / 4 / 5</sub></td><td>Reference 512 MB ARMv7 / ARM64 edge node</td></tr>
+    <tr><td><strong>Arducam 5 MP IMX335 CSI</strong><br/><sub>1/2.8&quot; low-light sensor</sub></td><td>M12 lens with 15–22 pin CSI ribbon cable</td></tr>
+    <tr><td><strong>5 V / 2.5 A Power Supply</strong><br/><sub>Regulated USB</sub></td><td>Prevents brownouts during camera ISP current spikes</td></tr>
+    <tr><td><strong>microSD Card (&ge; 8 GB, A2)</strong><br/><sub>OS storage</sub></td><td>Raspberry Pi OS Lite (32-bit or 64-bit)</td></tr>
+  </tbody>
+</table>
 
 ### 1. SSH Keypair & OS Flashing
 
@@ -166,14 +220,24 @@ make build-legacy                                   # fallback without docker bu
 
 `pi_stream_udp` and `pi_stream` transmit JPEG frames as self-describing UDP datagrams with a 16-byte little-endian header. Frames exceeding the IPv4 UDP payload limit (`65,507 - 16` bytes) are automatically fragmented across consecutive datagrams sharing the same `sequence` counter.
 
-| Offset | Size (bytes) | Field | Description |
-| :--- | :--- | :--- | :--- |
-| `0` | 4 | `magic` | ASCII `"PIST"` (`0x50 0x49 0x53 0x54`) |
-| `4` | 4 | `sequence` | Monotonic frame counter (`u32`, wrapping) |
-| `8` | 2 | `fragment` | 0-based fragment index within frame (`u16`) |
-| `10` | 2 | `total` | Total fragments for this frame (`1` = unfragmented) |
-| `12` | 4 | `length` | JPEG payload byte count in this datagram (`u32`) |
-| `16` | `length` | `payload` | Raw JPEG bytes |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="12%" align="center">Offset</th>
+      <th width="14%" align="center">Size (B)</th>
+      <th width="18%" align="left">Field</th>
+      <th width="56%" align="left">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td align="center"><code>0</code></td><td align="center"><code>4</code></td><td><code>magic</code></td><td>ASCII <code>&quot;PIST&quot;</code> (<code>0x50 0x49 0x53 0x54</code>)</td></tr>
+    <tr><td align="center"><code>4</code></td><td align="center"><code>4</code></td><td><code>sequence</code></td><td>Monotonic frame counter (<code>u32</code>, wrapping)</td></tr>
+    <tr><td align="center"><code>8</code></td><td align="center"><code>2</code></td><td><code>fragment</code></td><td>0-based fragment index within frame (<code>u16</code>)</td></tr>
+    <tr><td align="center"><code>10</code></td><td align="center"><code>2</code></td><td><code>total</code></td><td>Total fragments for this frame (<code>1</code> = unfragmented)</td></tr>
+    <tr><td align="center"><code>12</code></td><td align="center"><code>4</code></td><td><code>length</code></td><td>JPEG payload byte count in this datagram (<code>u32</code>)</td></tr>
+    <tr><td align="center"><code>16</code></td><td align="center"><code>length</code></td><td><code>payload</code></td><td>Raw JPEG bytes</td></tr>
+  </tbody>
+</table>
 
 - **Broadcast mode (default, `PI_STREAM_UDP_BROADCAST=1`):** Sends frames to `255.255.255.255:<port>` so clients on the Pi's hotspot subnet receive video without IP discovery.
 - **Unicast discovery:** Clients send the 4-byte ASCII packet `PING`; the daemon replies `PONG` and registers the sender when broadcast mode is disabled.
@@ -203,17 +267,27 @@ journalctl -u pi_stream -f
 
 All runtime parameters are configured via environment variables (compatible with shell invocation, Docker, and `systemd` unit files):
 
-| Variable | Default | Scope | Description |
-| :--- | :--- | :--- | :--- |
-| `PI_STREAM_CAMERA_BIN` | `rpicam-vid` | All | Capture binary path |
-| `PI_STREAM_WIDTH` | `640` | All | Output frame width (px) |
-| `PI_STREAM_HEIGHT` | `480` | All | Output frame height (px) |
-| `PI_STREAM_FRAMERATE` | `15` | All | Capture framerate (fps) |
-| `PI_STREAM_HTTP_PORT` | `8000` | HTTP / All-in-one | HTTP MJPEG listen port |
-| `PI_STREAM_UDP_PORT` | `9000` | UDP / All-in-one | UDP target port |
-| `PI_STREAM_UDP_BROADCAST` | `1` | UDP / All-in-one | Enable `255.255.255.255` broadcast |
-| `PI_STREAM_UDP_FPS` | `15` | UDP / All-in-one | UDP transmit rate cap |
-| `PI_STREAM_UDP_TARGETS` | *(none)* | UDP / All-in-one | Comma-separated extra unicast `ip[:port]` targets |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="30%" align="left">Environment Variable</th>
+      <th width="16%" align="center">Default</th>
+      <th width="18%" align="center">Scope</th>
+      <th width="36%" align="left">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>PI_STREAM_CAMERA_BIN</code></td><td align="center"><code>rpicam-vid</code></td><td align="center"><img src="https://img.shields.io/badge/All-475569?style=flat-square" alt="All"/></td><td>Capture binary path</td></tr>
+    <tr><td><code>PI_STREAM_WIDTH</code></td><td align="center"><code>640</code></td><td align="center"><img src="https://img.shields.io/badge/All-475569?style=flat-square" alt="All"/></td><td>Output frame width (px)</td></tr>
+    <tr><td><code>PI_STREAM_HEIGHT</code></td><td align="center"><code>480</code></td><td align="center"><img src="https://img.shields.io/badge/All-475569?style=flat-square" alt="All"/></td><td>Output frame height (px)</td></tr>
+    <tr><td><code>PI_STREAM_FRAMERATE</code></td><td align="center"><code>15</code></td><td align="center"><img src="https://img.shields.io/badge/All-475569?style=flat-square" alt="All"/></td><td>Capture framerate (fps)</td></tr>
+    <tr><td><code>PI_STREAM_HTTP_PORT</code></td><td align="center"><code>8000</code></td><td align="center"><img src="https://img.shields.io/badge/HTTP-1D4ED8?style=flat-square" alt="HTTP"/></td><td>HTTP MJPEG listen port</td></tr>
+    <tr><td><code>PI_STREAM_UDP_PORT</code></td><td align="center"><code>9000</code></td><td align="center"><img src="https://img.shields.io/badge/UDP-0E7490?style=flat-square" alt="UDP"/></td><td>UDP target port</td></tr>
+    <tr><td><code>PI_STREAM_UDP_BROADCAST</code></td><td align="center"><code>1</code></td><td align="center"><img src="https://img.shields.io/badge/UDP-0E7490?style=flat-square" alt="UDP"/></td><td>Enable <code>255.255.255.255</code> broadcast</td></tr>
+    <tr><td><code>PI_STREAM_UDP_FPS</code></td><td align="center"><code>15</code></td><td align="center"><img src="https://img.shields.io/badge/UDP-0E7490?style=flat-square" alt="UDP"/></td><td>UDP transmit rate cap</td></tr>
+    <tr><td><code>PI_STREAM_UDP_TARGETS</code></td><td align="center"><em>(none)</em></td><td align="center"><img src="https://img.shields.io/badge/UDP-0E7490?style=flat-square" alt="UDP"/></td><td>Comma-separated extra unicast <code>ip[:port]</code> targets</td></tr>
+  </tbody>
+</table>
 
 Example override without recompiling:
 
@@ -248,13 +322,21 @@ civicsense-pi-stream/
 
 ## Troubleshooting
 
-| Symptom | Cause & Resolution |
-| :--- | :--- |
-| `rpicam-hello: command not found` | Install `rpicam-apps` or rerun Arducam's Pivariety installer script. |
-| Camera missing from `--list-cameras` | Verify CSI ribbon orientation and `dtoverlay=imx335` in `config.txt`. |
-| `SEGFAULT` on Raspberry Pi | `glibc` version mismatch; build via `make build` (Docker Debian Bookworm) rather than host cross-linking. |
-| Periodic Wi-Fi drops during streaming | Disable kernel Wi-Fi power management at boot (`iw dev wlan0 set power_save off`). |
-| No UDP packets on phone client | Confirm `PI_STREAM_UDP_BROADCAST=1` and verify both devices share the Pi's hotspot subnet. |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="36%" align="left">Symptom</th>
+      <th width="64%" align="left">Cause &amp; Resolution</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>rpicam-hello: command not found</code></td><td>Install <code>rpicam-apps</code> or rerun Arducam's Pivariety installer script.</td></tr>
+    <tr><td><strong>Camera missing from <code>--list-cameras</code></strong></td><td>Verify CSI ribbon orientation and <code>dtoverlay=imx335</code> in <code>config.txt</code>.</td></tr>
+    <tr><td><strong><code>SEGFAULT</code> on Raspberry Pi</strong></td><td><code>glibc</code> version mismatch; build via <code>make build</code> (Docker Debian Bookworm) rather than host cross-linking.</td></tr>
+    <tr><td><strong>Periodic Wi-Fi drops</strong></td><td>Disable kernel Wi-Fi power management at boot (<code>iw dev wlan0 set power_save off</code>).</td></tr>
+    <tr><td><strong>No UDP packets on phone</strong></td><td>Confirm <code>PI_STREAM_UDP_BROADCAST=1</code> and verify both devices share the Pi's hotspot subnet.</td></tr>
+  </tbody>
+</table>
 
 ---
 
